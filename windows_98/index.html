@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 98 - Projeto web2</title>
+    <!-- Importando Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+    <link rel="icon" href="./img/windows-0.png" type="image/png">
+</head>
+<body class="h-screen w-screen flex flex-col select-none text-sm">
+
+    <!-- ÁREA DE TRABALHO (Fundo Teal Clássico) -->
+    <main class="flex-1 relative bg-[#008080]">
+
+        <!-- Ícones da Área de Trabalho -->
+        <div class="flex flex-col flex-wrap h-full p-4 gap-6 items-start content-start">
+
+            <!-- Ícone 1: Meu Computador -->
+            <div class="desktop-icon flex flex-col items-center w-20 p-1 cursor-pointer text-white text-center border border-transparent" ondblclick="openWindow('portfolioWindow')">
+                <img src="./img/computer_explorer-5.png" alt="Meu Computador" class="w-10 h-10">
+                <span class="mt-1 leading-tight text-xs bg-[#008080] px-1">Meu Computador</span>
+            </div>
+
+            <!-- Ícone 3: Calculadora -->
+            <div class="desktop-icon flex flex-col items-center w-20 p-1 cursor-pointer text-white text-center border border-transparent" ondblclick="openWindow('calcWindow')">
+                <img src="./img/calculator-0.png" alt="Calculadora" class="w-10 h-10">
+                <span class="mt-1 leading-tight text-xs bg-[#008080] px-1">Calculadora</span>
+            </div>
+
+            <!-- Ícone 4: Conversor -->
+            <div class="desktop-icon flex flex-col items-center w-20 p-1 cursor-pointer text-white text-center border border-transparent" ondblclick="openWindow('converterWindow')">
+                <span class="text-4xl">🔢</span>
+                <span class="mt-1 leading-tight text-xs bg-[#008080] px-1">Conversor</span>
+            </div>
+
+            <!-- Ícone 5: Calculadora Moderna -->
+            <div class="desktop-icon flex flex-col items-center w-20 p-1 cursor-pointer text-white text-center border border-transparent" ondblclick="openWindow('modernCalcWindow')">
+                <span class="text-4xl drop-shadow-lg">📱</span>
+                <span class="mt-1 leading-tight text-xs bg-[#008080] px-1 text-center">Calc. Moderna</span>
+            </div>
+
+            <!-- Ícone 6: Jogo de Matemática -->
+            <div class="desktop-icon flex flex-col items-center w-20 p-1 cursor-pointer text-white text-center border border-transparent" ondblclick="openWindow('mathGameWindow')">
+                <span class="text-4xl drop-shadow-lg">🎮</span>
+                <span class="mt-1 leading-tight text-xs bg-[#008080] px-1">Math Game</span>
+            </div>
+
+        </div>
+
+        <!-- JANELA DO PORTFÓLIO -->
+        <div id="portfolioWindow" class="hidden absolute top-10 left-10 w-80 md:w-[500px] win98-outset flex flex-col z-10 p-[2px] window" onmousedown="focusWindow('portfolioWindow')" style="min-height: 300px;">
+            <!-- Barra de Título -->
+            <div class="win98-titlebar p-1 flex justify-between items-center cursor-move window-header" id="portfolioWindowHeader">
+                <div class="font-bold flex items-center gap-1">
+                    <span class="text-sm">📁</span> Meu Portfólio
+                </div>
+                <div class="flex gap-[2px]">
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs">_</button>
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs">□</button>
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs" onclick="closeWindow('portfolioWindow')">X</button>
+                </div>
+            </div>
+
+            <!-- Menu da Janela -->
+            <div class="bg-[#c0c0c0] px-2 py-1 text-xs flex gap-3 text-black">
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default"><span class="underline">A</span>rquivo</span>
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default"><span class="underline">E</span>ditar</span>
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default">E<span class="underline">x</span>ibir</span>
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default"><span class="underline">A</span>juda</span>
+            </div>
+
+            <!-- Conteúdo da Janela -->
+            <div class="win98-deep-inset m-1 p-4 flex-1 overflow-y-auto text-black">
+                <h1 class="text-2xl font-bold mb-2 border-b border-gray-400 pb-1">Olá, Mundo!</h1>
+                <p class="mb-4">Bem-vindo à versão inicial do meu portfólio no estilo clássico do Windows 98.</p>
+                <p class="mb-2">Aqui poderei listar:</p>
+                <ul class="list-disc pl-5 mb-4 text-gray-800">
+                    <li>Meus projetos recentes</li>
+                    <li>Minhas habilidades e stack tecnológica</li>
+                    <li>Meu currículo</li>
+                </ul>
+                <div class="bg-[#ffffcc] text-black p-3 border border-black text-xs">
+                    <strong>Dica:</strong> Você pode arrastar esta janela pela barra azul superior!
+                </div>
+            </div>
+        </div>
+
+        <!-- JANELA DA CALCULADORA -->
+        <div id="calcWindow" class="hidden absolute top-20 left-1/3 w-[260px] win98-outset flex flex-col z-10 p-[2px] window" onmousedown="focusWindow('calcWindow')">
+            <!-- Barra de Título -->
+            <div class="win98-titlebar p-1 flex justify-between items-center cursor-move window-header" id="calcWindowHeader">
+                <div class="font-bold flex items-center gap-1">
+                    <span class="text-sm">🖩</span> Calculadora
+                </div>
+                <div class="flex gap-[2px]">
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs" onclick="closeWindow('calcWindow')">X</button>
+                </div>
+            </div>
+
+            <!-- Menu da Janela -->
+            <div class="bg-[#c0c0c0] px-2 py-1 text-xs flex gap-3 text-black">
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default"><span class="underline">E</span>ditar</span>
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default">E<span class="underline">x</span>ibir</span>
+                <span class="hover:bg-[#000080] hover:text-white px-1 cursor-default"><span class="underline">A</span>juda</span>
+            </div>
+
+            <!-- Conteúdo da Janela (Calculadora) -->
+            <div class="m-1 p-2 flex-1 text-black bg-[#c0c0c0]">
+                <!-- Display -->
+                <div class="win98-deep-inset bg-white text-right px-2 py-1 mb-2 text-lg font-bold font-mono overflow-hidden" id="calcDisplay">
+                    0
+                </div>
+
+                <!-- Botões -->
+                <div class="grid grid-cols-4 gap-1">
+                    <button class="win98-btn text-red-700 font-bold py-1" onclick="calcClear()">C</button>
+                    <button class="win98-btn text-red-700 font-bold py-1" onclick="calcClear()">CE</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcOp('/')">/</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcOp('*')">*</button>
+
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(7)">7</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(8)">8</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(9)">9</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcOp('-')">-</button>
+
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(4)">4</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(5)">5</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(6)">6</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcOp('+')">+</button>
+
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(1)">1</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(2)">2</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput(3)">3</button>
+                    <button class="win98-btn text-red-700 font-bold py-1 row-span-2" onclick="calcCalculate()">=</button>
+
+                    <button class="win98-btn text-blue-800 font-bold py-1 col-span-2" onclick="calcInput(0)">0</button>
+                    <button class="win98-btn text-blue-800 font-bold py-1" onclick="calcInput('.')">.</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- JANELA DO CONVERSOR DE BASES -->
+        <div id="converterWindow" class="hidden absolute top-28 left-[40%] w-[320px] win98-outset flex flex-col z-10 p-[2px] window" onmousedown="focusWindow('converterWindow')">
+            <!-- Barra de Título -->
+            <div class="win98-titlebar p-1 flex justify-between items-center cursor-move window-header" id="converterWindowHeader">
+                <div class="font-bold flex items-center gap-1">
+                    <span class="text-sm">🔢</span> Conversor de Números
+                </div>
+                <div class="flex gap-[2px]">
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs" onclick="closeWindow('converterWindow')">X</button>
+                </div>
+            </div>
+
+            <!-- Conteúdo da Janela -->
+            <div class="bg-[#c0c0c0] m-1 p-3 flex-1 text-black flex flex-col gap-3">
+                <div>
+                    <label class="block mb-1 text-xs font-bold">Número a converter:</label>
+                    <input type="text" id="convInput" class="win98-deep-inset w-full px-2 py-1 uppercase font-mono" maxlength="20" oninput="detectBase()" placeholder="Ex: 1010">
+                </div>
+                <div class="text-[11px] text-[#000080] font-bold min-h-[16px] bg-[#ffffcc] border border-black p-1" id="convDetection">
+                    Aguardando número...
+                </div>
+                <div class="flex gap-2 text-xs">
+                    <div class="flex-1">
+                        <label class="block mb-1">Origem (De):</label>
+                        <select id="convFrom" class="win98-deep-inset w-full p-1 cursor-pointer">
+                            <option value="2">Binário (2)</option>
+                            <option value="8">Octal (8)</option>
+                            <option value="10" selected>Decimal (10)</option>
+                            <option value="16">Hexadecimal (16)</option>
+                        </select>
+                    </div>
+                    <div class="flex-1">
+                        <label class="block mb-1">Destino (Para):</label>
+                        <select id="convTo" class="win98-deep-inset w-full p-1 cursor-pointer">
+                            <option value="2">Binário (2)</option>
+                            <option value="8">Octal (8)</option>
+                            <option value="10">Decimal (10)</option>
+                            <option value="16" selected>Hexadecimal (16)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex justify-center mt-2 border-t border-gray-400 pt-2 shadow-[inset_0_1px_0_white]">
+                    <button class="win98-btn px-6 py-1 font-bold active:pt-[2px] active:pl-[2px] focus:outline-dotted focus:outline-1 focus:outline-offset-[-4px]" onclick="doConversion()">Converter</button>
+                </div>
+                <div>
+                    <label class="block mb-1 text-xs font-bold">Resultado:</label>
+                    <input type="text" id="convOutput" class="win98-deep-inset w-full px-2 py-1 bg-gray-200 font-mono font-bold text-blue-800" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- JANELA DA CALCULADORA MODERNA (Contraste) -->
+        <div id="modernCalcWindow" class="hidden absolute top-24 left-1/4 w-[280px] win98-outset flex flex-col z-10 p-[2px] window" onmousedown="focusWindow('modernCalcWindow')">
+            <!-- Barra de Título Win98 -->
+            <div class="win98-titlebar p-1 flex justify-between items-center cursor-move window-header" id="modernCalcWindowHeader">
+                <div class="font-bold flex items-center gap-1">
+                    <span class="text-sm">📱</span> Calculadora (Versão 2024)
+                </div>
+                <div class="flex gap-[2px]">
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs" onclick="closeWindow('modernCalcWindow')">X</button>
+                </div>
+            </div>
+
+            <!-- Interior Moderno (Quebrando a estética do Win98 propositalmente) -->
+            <div class="bg-gray-50 m-1 flex-1 text-gray-800 flex flex-col p-4 shadow-inner rounded-md border border-gray-300">
+
+                <!-- Display Moderno -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-3 mb-4 flex flex-col items-end">
+                    <div id="mCalcHistory" class="text-gray-400 text-xs h-4 mb-1 font-mono tracking-wide overflow-hidden text-ellipsis whitespace-nowrap w-full text-right"></div>
+                    <div id="mCalcDisplay" class="text-3xl font-light tracking-tight overflow-hidden whitespace-nowrap w-full text-right transition-all duration-200">0</div>
+                </div>
+
+                <!-- Botões Modernos -->
+                <div class="grid grid-cols-4 gap-2">
+                    <button class="bg-red-50 hover:bg-red-100 text-red-500 rounded-lg py-2 font-medium transition-colors" onclick="mCalcClear()">C</button>
+                    <button class="bg-red-50 hover:bg-red-100 text-red-500 rounded-lg py-2 font-medium transition-colors" onclick="mCalcClear()">CE</button>
+                    <button class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcOp('/')">÷</button>
+                    <button class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcOp('*')">×</button>
+
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(7)">7</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(8)">8</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(9)">9</button>
+                    <button class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcOp('-')">−</button>
+
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(4)">4</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(5)">5</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(6)">6</button>
+                    <button class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcOp('+')">+</button>
+
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(1)">1</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(2)">2</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput(3)">3</button>
+                    <button class="bg-indigo-500 hover:bg-indigo-600 text-white shadow-md rounded-lg py-2 font-medium transition-colors text-xl row-span-2" onclick="mCalcCalculate()">=</button>
+
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg col-span-2" onclick="mCalcInput(0)">0</button>
+                    <button class="bg-white border border-gray-100 hover:bg-gray-100 shadow-sm rounded-lg py-2 font-medium transition-colors text-lg" onclick="mCalcInput('.')">.</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- JANELA DO JOGO DE MATEMÁTICA -->
+        <div id="mathGameWindow" class="hidden absolute top-32 left-[10%] w-[380px] win98-outset flex flex-col z-10 p-[2px] window" onmousedown="focusWindow('mathGameWindow')">
+            <!-- Barra de Título -->
+            <div class="win98-titlebar p-1 flex justify-between items-center cursor-move window-header" id="mathGameWindowHeader">
+                <div class="font-bold flex items-center gap-1">
+                    <span class="text-sm">🎮</span> Adivinhe a Equação!
+                </div>
+                <div class="flex gap-[2px]">
+                    <button class="win98-btn h-[20px] w-[22px] flex items-center justify-center font-bold text-xs" onclick="closeWindow('mathGameWindow')">X</button>
+                </div>
+            </div>
+
+            <!-- Conteúdo da Janela (Lousa Verde Clássica) -->
+            <div class="bg-[#115533] m-1 p-6 flex-1 text-white flex flex-col items-center justify-center gap-4 border-[6px] border-[#8b5a2b] rounded-sm shadow-inner relative">
+                <div class="absolute top-2 left-3 text-[#558866] font-mono text-xs">Fase: <span id="gamePhaseDisplay">1</span></div>
+                <div class="absolute top-2 right-3 text-[#558866] font-mono text-xs">Pontos: <span id="gameScoreDisplay">0</span></div>
+
+                <h2 class="text-xl font-bold text-yellow-300 font-mono text-center drop-shadow-md">Complete a Conta</h2>
+
+                <!-- Display da Equação -->
+                <div id="gameEquation" class="text-3xl font-mono flex items-center justify-center gap-3 my-4 bg-[#0a3820] py-4 px-6 rounded-md border-2 border-[#1a6b40] w-full shadow-inner">
+                    <!-- Conteúdo gerado via JS -->
+                </div>
+
+                <button class="win98-btn px-8 py-2 font-bold text-black text-lg focus:outline-dotted focus:outline-1 focus:outline-offset-[-4px]" onclick="checkGameAnswer()">Responder</button>
+            </div>
+        </div>
+
+        <!-- ALERTA DE ERRO (GLOBAL) -->
+        <div id="errorAlert" class="hidden absolute inset-0 z-[9999] flex items-center justify-center pointer-events-none">
+            <!-- Fundo invisível para impedir cliques fora do alerta -->
+            <div class="absolute inset-0 pointer-events-auto"></div>
+            <!-- Caixa de Alerta -->
+            <div class="win98-outset w-72 flex flex-col p-[2px] pointer-events-auto shadow-xl relative z-10">
+                <div class="win98-titlebar p-1 flex justify-between items-center cursor-default">
+                    <span class="font-bold text-sm">Erro do Sistema</span>
+                    <button class="win98-btn h-[18px] w-[20px] flex items-center justify-center font-bold text-xs" onclick="closeErrorAlert()">X</button>
+                </div>
+                <div class="bg-[#c0c0c0] p-4 flex items-start gap-4">
+                    <span class="text-3xl text-red-600 drop-shadow-md">❌</span>
+                    <span id="errorAlertMsg" class="mt-1 text-black text-sm">Ocorreu um erro fatal.</span>
+                </div>
+                <div class="bg-[#c0c0c0] p-3 flex justify-center pb-4">
+                    <button class="win98-btn px-8 py-1 font-bold text-black focus:outline-dotted focus:outline-1 focus:outline-offset-[-4px]" onclick="closeErrorAlert()">OK</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- BARRA DE TAREFAS -->
+    <footer class="win98-outset h-[32px] w-full flex items-center justify-between z-50 relative p-1 gap-1">
+
+        <!-- Lado Esquerdo: Botão Iniciar & Programas Abertos -->
+        <div class="flex h-full items-center gap-1 w-full">
+
+            <!-- Botão Iniciar -->
+            <button onclick="toggleStartMenu()" id="startBtn" class="win98-btn h-full px-2 flex items-center gap-1 font-bold">
+                <img src="./img/windows-0.png" alt="Iniciar" class="w-5 h-5">
+                <span class="text-sm">Iniciar</span>
+            </button>
+
+            <!-- Separador Vertical -->
+            <div class="w-[2px] h-full bg-[#808080] border-r border-[#ffffff] mx-1"></div>
+
+            <!-- Abas de programas abertos na barra de tarefas -->
+            <button id="tab-portfolioWindow" class="hidden win98-inset h-full font-bold px-2 flex items-center gap-1 min-w-[120px] max-w-[180px] truncate taskbar-tab" onclick="focusWindow('portfolioWindow')">
+                <span class="text-xs">📁</span> Meu Portfólio
+            </button>
+            <button id="tab-calcWindow" class="hidden win98-outset h-full font-bold px-2 flex items-center gap-1 min-w-[120px] max-w-[180px] truncate taskbar-tab" onclick="focusWindow('calcWindow')">
+                <span class="text-xs">🖩</span> Calculadora
+            </button>
+            <button id="tab-converterWindow" class="hidden win98-outset h-full font-bold px-2 flex items-center gap-1 min-w-[120px] max-w-[180px] truncate taskbar-tab" onclick="focusWindow('converterWindow')">
+                <span class="text-xs">🔢</span> Conversor
+            </button>
+            <button id="tab-modernCalcWindow" class="hidden win98-outset h-full font-bold px-2 flex items-center gap-1 min-w-[120px] max-w-[180px] truncate taskbar-tab" onclick="focusWindow('modernCalcWindow')">
+                <span class="text-xs">📱</span> Calc. Moderna
+            </button>
+            <button id="tab-mathGameWindow" class="hidden win98-outset h-full font-bold px-2 flex items-center gap-1 min-w-[120px] max-w-[180px] truncate taskbar-tab" onclick="focusWindow('mathGameWindow')">
+                <span class="text-xs">🎮</span> Math Game
+            </button>
+        </div>
+
+        <!-- Menu Iniciar (Escondido por padrão) -->
+        <div id="startMenu" class="hidden absolute bottom-[30px] left-[2px] w-[220px] win98-outset flex z-50 p-[2px]">
+            <!-- Faixa Lateral Azul -->
+            <div class="w-8 bg-[#808080] relative">
+                <div class="absolute inset-0 win98-titlebar flex items-end pb-2 justify-center">
+                    <span class="vertical-text text-white font-bold text-lg tracking-wider">Windows 98</span>
+                </div>
+            </div>
+
+            <!-- Opções do Menu -->
+            <div class="flex-1 bg-[#c0c0c0] py-1 flex flex-col text-black">
+                <div class="flex items-center gap-3 px-3 py-2 hover:bg-[#000080] hover:text-white cursor-pointer">
+                    <span class="text-lg">🌐</span> Internet
+                </div>
+                <div class="flex items-center gap-3 px-3 py-2 hover:bg-[#000080] hover:text-white cursor-pointer">
+                    <span class="text-lg">✉️</span> E-mail
+                </div>
+                <div class="w-full h-[2px] bg-[#808080] border-b border-[#ffffff] my-1"></div>
+                <div class="flex items-center justify-between px-3 py-2 hover:bg-[#000080] hover:text-white cursor-pointer">
+                    <div class="flex items-center gap-3"><span class="text-lg">⚙️</span> Configurações</div>
+                    <span>▸</span>
+                </div>
+                <div class="flex items-center justify-between px-3 py-2 hover:bg-[#000080] hover:text-white cursor-pointer">
+                    <div class="flex items-center gap-3"><span class="text-lg">📁</span> Documentos</div>
+                    <span>▸</span>
+                </div>
+                <div class="w-full h-[2px] bg-[#808080] border-b border-[#ffffff] my-1"></div>
+                <a href="../avaliacao_web2/index.html">
+                    <div class="flex items-center gap-3 px-3 py-2 hover:bg-[#000080] hover:text-white cursor-pointer">
+                        <span class="text-lg">⏻</span> Desligar...
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Lado Direito: Bandeja do Sistema (System Tray) e Relógio -->
+        <div class="win98-inset h-full px-2 flex items-center gap-3 text-black">
+            <span class="text-xs cursor-default" title="Volume">🔊</span>
+            <span id="clock" class="text-xs font-normal cursor-default">00:00</span>
+        </div>
+
+    </footer>
+</body>
+</html>

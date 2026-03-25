@@ -1,0 +1,88 @@
+ /* Estilos personalizados focados no visual "Bevel" do Windows 98 */
+ body {
+     font-family: 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+     overflow: hidden;
+     /* Previne rolagem na página inteira */
+ }
+
+ /* Utilitários de Borda do Windows 98 */
+ .win98-outset {
+     background-color: #c0c0c0;
+     border-top: 1px solid #dfdfdf;
+     border-left: 1px solid #dfdfdf;
+     border-right: 1px solid #000000;
+     border-bottom: 1px solid #000000;
+     box-shadow: inset 1px 1px 0px 0px #ffffff, inset -1px -1px 0px 0px #808080;
+ }
+
+ .win98-inset {
+     background-color: #c0c0c0;
+     border-top: 1px solid #808080;
+     border-left: 1px solid #808080;
+     border-right: 1px solid #ffffff;
+     border-bottom: 1px solid #ffffff;
+     box-shadow: inset 1px 1px 0px 0px #000000, inset -1px -1px 0px 0px #dfdfdf;
+ }
+
+ /* Área de conteúdo interna afundada */
+ .win98-deep-inset {
+     background-color: #ffffff;
+     border-top: 1px solid #808080;
+     border-left: 1px solid #808080;
+     border-right: 1px solid #dfdfdf;
+     border-bottom: 1px solid #dfdfdf;
+     box-shadow: inset 1px 1px 0px 0px #000000, inset -1px -1px 0px 0px #ffffff;
+ }
+
+ /* Botões padrão do sistema */
+ .win98-btn {
+     background-color: #c0c0c0;
+     border-top: 1px solid #dfdfdf;
+     border-left: 1px solid #dfdfdf;
+     border-right: 1px solid #000000;
+     border-bottom: 1px solid #000000;
+     box-shadow: inset 1px 1px 0px 0px #ffffff, inset -1px -1px 0px 0px #808080;
+     color: black;
+     cursor: default;
+ }
+
+ .win98-btn:active,
+ .win98-btn.active {
+     border-top: 1px solid #000000;
+     border-left: 1px solid #000000;
+     border-right: 1px solid #dfdfdf;
+     border-bottom: 1px solid #dfdfdf;
+     box-shadow: inset 1px 1px 0px 0px #808080, inset -1px -1px 0px 0px #ffffff;
+     padding-top: 2px;
+     /* Simula o botão sendo pressionado */
+     padding-left: 2px;
+     padding-right: 0px;
+     padding-bottom: 0px;
+ }
+
+ /* Título da janela ativa */
+ .win98-titlebar {
+     background: linear-gradient(90deg, #000080, #1084d0);
+     color: white;
+ }
+
+ /* Título da janela inativa */
+ .win98-titlebar-inactive {
+     background: linear-gradient(90deg, #808080, #b0b0b0);
+     color: #dfdfdf;
+ }
+
+ /* Efeito de ícone na área de trabalho */
+ .desktop-icon:hover,
+ .desktop-icon:active {
+     /* No Win98, selecionar o ícone pintava o fundo de azul escuro com pontilhados */
+     background-color: #000080;
+     outline: 1px dotted #ffcc00;
+     color: white;
+ }
+
+ /* Texto vertical no menu iniciar */
+ .vertical-text {
+     writing-mode: vertical-rl;
+     transform: rotate(180deg);
+ }

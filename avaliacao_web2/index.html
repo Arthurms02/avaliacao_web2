@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculando & Game - Acessível e Moderna</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./script.js" defer></script>
+    <script src="./script_config.js" defer></script>
+    <link rel="icon" href="./img/calculator.svg" type="image/svg+xml">
+</head>
+
+<body class="container-fluid bg-gray-100 dark:bg-slate-900 min-h-screen">
+
+    <header class="flex w-full justify-between items-center p-3 bg-white dark:bg-slate-800 shadow-md flex-wrap gap-15">
+        <!-- logo: imagem clara visível no modo claro, imagem escura visível no modo dark -->
+        <img id="logo-light" src="./img/calculando-logo.svg" alt="Calculando & Game" class=" block dark:hidden px-5">
+        <img id="logo-dark" src="./img/logo-light.svg" alt="Calculando & Game" class="hidden dark:block px-5">
+        <ul class="flex gap-4">
+            <li><a href="#home"
+                    class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">home</a></li>
+            <li><a href="#calculadora"
+                    class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">calculadora</a>
+            </li>
+            <li><a href="#jogos"
+                    class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400">jogos</a></li>
+        </ul>
+        <a href="../windows_98/index.html"
+            class="flex gap-2 p-3 rounded-xl bg-gray-200 dark:bg-slate-700 text-gray-800 dark:text-yellow-400 hover:opacity-80 transition-all"
+            aria-label="Redireciona para o site com outro tipo de tema">
+            <img src="./img/windows-4.png" alt="Ícone do Windows 98" class="w-6 h-6">
+            Windows 98 tema
+        </a>
+    </header>
+
+    <main class="container-fluid w-full bg-[url(./img/fundo.svg)]">
+        <div class="flex flex-col lg:flex-row w-full p-5 gap-8">
+            <section class="w-full lg:w-1/2 text-center flex justify-center items-center p-5 ">
+                <article class="flex flex-col bg-white/50 dark:bg-black/20 rounded-2xl p-6 shadow-lg">
+                    <h1 class="text-2xl font-bold text-gray-900 dark:text-white">Bem-vindo à Calculando & Game!
+                    </h1>
+                    <p class="text-gray-700 dark:text-gray-300 font-semibold mt-2 mb-20">Escolha um modo e divirta-se calculando!</p>
+                    <img src="./img/undraw_calculator_os9t.svg" alt="Imagem de boas-vindas"
+                        class="w-100 h-100 mt-4 mx-auto">
+                </article>
+            </section>
+            <div class="flex flex-col justify-center items-center w-full lg:w-1/2 max-w-4xl p-2">
+                <div
+                    class="flex flex-col w-full glass dark:glass-dark rounded-3xl shadow-2xl p-6 transition-colors duration-300">
+                    <section class="mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h1 id="main-title" class="text-xl font-bold text-gray-800 dark:text-white">Calculando
+                            </h1>
+                            <button id="theme-toggle"
+                                class="p-2 rounded-xl bg-gray-200 dark:bg-slate-700 text-gray-800 dark:text-yellow-400 hover:opacity-80 transition-all"
+                                aria-label="Alternar modo claro e escuro">
+                                <img src="./img/streamline-plump_moon-stars.svg" alt="Ícone de sol para modo claro"
+                                    class="w-6 h-6 block dark:hidden">
+                                <img src="./img/tabler_sun.svg" alt="Ícone de lua para modo escuro"
+                                    class="w-6 h-6 hidden dark:block">
+                                </svg>
+                            </button>
+                        </div>
+
+                        <nav class="flex gap-2 bg-gray-200/50 dark:bg-slate-700/50 p-1 rounded-2xl"
+                            aria-label="Modos de uso">
+                            <button onclick="switchMode('calc')" id="btn-mode-calc"
+                                class="flex-1 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-600 shadow-sm text-blue-600 dark:text-white">
+                                Calculadora
+                            </button>
+                            <button onclick="switchMode('game')" id="btn-mode-game"
+                                class="flex-1 py-2 rounded-xl text-sm font-semibold transition-all text-gray-600 dark:text-gray-300 hover:bg-white/50 dark:hover:bg-slate-600/50">
+                                Desafio Matemático
+                            </button>
+                        </nav>
+                    </section>
+
+                    <!--CALCULATOR -->
+                    <div id="section-calc">
+                        <section aria-label="Tela de exibição da calculadora" class="mb-6">
+                            <div
+                                class="bg-white/50 dark:bg-black/20 rounded-2xl p-6 text-right overflow-hidden shadow-inner">
+                                <div id="history" class="text-sm text-gray-500 dark:text-gray-400 h-6 truncate mb-1"
+                                    aria-hidden="true"></div>
+                                <div id="display" class="text-4xl font-bold text-gray-900 dark:text-white truncate"
+                                    role="status" aria-live="polite">0</div>
+                            </div>
+                        </section>
+
+                        <section class="grid grid-cols-4 gap-3" aria-label="Teclado numérico e de operações">
+                            <button onclick="clearAll()"
+                                class="calc-button col-span-2 py-4 rounded-2xl bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 font-bold hover:bg-red-200 dark:hover:bg-red-900/50">AC</button>
+                            <button onclick="deleteLast()"
+                                class="calc-button py-4 rounded-2xl bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-200 font-semibold hover:bg-gray-300 dark:hover:bg-slate-600">DEL</button>
+                            <button onclick="setoperador('/')"
+                                class="calc-button py-4 rounded-2xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-200 dark:hover:bg-blue-900/50">÷</button>
+
+                            <button onclick="appendNumber('7')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">7</button>
+                            <button onclick="appendNumber('8')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">8</button>
+                            <button onclick="appendNumber('9')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">9</button>
+                            <button onclick="setoperador('*')"
+                                class="calc-button py-4 rounded-2xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-200 dark:hover:bg-blue-900/50">×</button>
+
+                            <button onclick="appendNumber('4')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">4</button>
+                            <button onclick="appendNumber('5')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">5</button>
+                            <button onclick="appendNumber('6')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">6</button>
+                            <button onclick="setoperador('-')"
+                                class="calc-button py-4 rounded-2xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-200 dark:hover:bg-blue-900/50">−</button>
+
+                            <button onclick="appendNumber('1')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">1</button>
+                            <button onclick="appendNumber('2')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">2</button>
+                            <button onclick="appendNumber('3')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">3</button>
+                            <button onclick="setoperador('+')"
+                                class="calc-button py-4 rounded-2xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-bold hover:bg-blue-200 dark:hover:bg-blue-900/50">+</button>
+
+                            <button onclick="appendNumber('0')"
+                                class="calc-button col-span-2 py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">0</button>
+                            <button onclick="appendNumber('.')"
+                                class="calc-button py-4 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-100 text-xl font-medium shadow-sm hover:bg-gray-50 dark:hover:bg-slate-700">,</button>
+                            <button onclick="calculate()"
+                                class="calc-button py-4 rounded-2xl bg-blue-600 text-white font-bold shadow-lg hover:bg-blue-700 shadow-blue-500/30">=</button>
+                        </section>
+                    </div>
+
+                    <!-- MINI-GAME -->
+                    <div id="section-game" class="hidden">
+                        <section class="mb-6 text-center">
+                            <div
+                                class="flex justify-between items-center mb-4 text-xs font-bold uppercase tracking-wider text-gray-400">
+                                <span>Nível Casual</span>
+                                <span>Pontos: <span id="game-score" class="text-blue-500 text-sm">0</span></span>
+                            </div>
+                            <div
+                                class="bg-white/50 dark:bg-black/20 rounded-2xl p-8 shadow-inner flex flex-wrap justify-center items-center gap-4 text-3xl font-bold text-gray-800 dark:text-white">
+                                <span id="game-q-1">10</span>
+                                <span id="game-q-op">+</span>
+                                <span id="game-q-2">5</span>
+                                <span>=</span>
+                                <span id="game-q-res">15</span>
+                            </div>
+                            <p id="game-feedback"
+                                class="mt-4 h-6 text-sm font-semibold opacity-0 transition-opacity duration-300">
+                                Boa sorte!</p>
+                        </section>
+
+                        <section class="space-y-4">
+                            <div class="relative">
+                                <input type="text" id="game-input" placeholder="Qual é o valor de X?" maxlength="10"
+                                    autocomplete="off" spellcheck="false"
+                                    class="w-full py-4 px-6 rounded-2xl bg-white dark:bg-slate-800 text-gray-800 dark:text-white text-center text-xl font-bold border-2 border-transparent focus:border-blue-500 outline-none transition-all shadow-sm placeholder:text-gray-300 dark:placeholder:text-gray-600">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button onclick="newGameChallenge()"
+                                    class="py-4 rounded-2xl bg-gray-200 dark:bg-slate-700 text-gray-700 dark:text-gray-300 font-bold hover:bg-gray-300 dark:hover:bg-slate-600 transition-all">Pular</button>
+                                <button onclick="checkGameAnswer()"
+                                    class="py-4 rounded-2xl bg-blue-600 text-white font-bold shadow-lg hover:bg-blue-700 shadow-blue-500/30 transition-all">Verificar</button>
+                            </div>
+
+                            <div id="operador-hint"
+                                class="hidden text-center text-xs text-gray-500 dark:text-gray-400 mt-2">
+                                Dica: Digite + ou - para o operador.
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+                <section class="mt-8 text-center text-gray-900 dark:text-gray-400 text-sm">
+                    <p id="footer-text">Dica: Use o teclado numérico para operações rápidas.</p>
+                </section>
+            </div>
+        </div>
+        <div class="text-center text-lg gap-5 p-5 px-10 bg-blue-100 dark:bg-slate-500 ">
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Estudos Matemáticos</h1>
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 sm:grid-cols-1 w-full h-full items-center gap-10">
+                <div class="flex flex-col my-auto p-5 bg-blue-200 dark:bg-slate-700 border rounded-lg hover:bg-blue-300 dark:hover:bg-slate-600"><img id="light"
+                        class="mx-auto hidden dark:block w-20 " src="./img/head-study-light.svg" alt="Image 1"><img
+                        id="dark" class="mx-auto block dark:hidden w-20" src="./img/head-study-1.svg"
+                        alt="Image 1 Dark">
+                    <h2 class="text-lg font-regular text-gray-800 dark:text-white">Estudos de Matemática</h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Explore conceitos fundamentais de matemática.
+                    </p>
+                </div>
+                <div class="flex flex-col my-10 p-5 bg-blue-200 dark:bg-slate-700 border rounded-lg hover:bg-blue-300 dark:hover:bg-slate-600"><img id="light"
+                        class="mx-auto hidden dark:block w-20" src="./img/board-light.svg" alt="Image 2"><img id="dark"
+                        class="mx-auto block dark:hidden w-20" src="./img/board-1.svg" alt="Image 1 Dark">
+                    <h2 class="text-lg font-regular text-gray-800 dark:text-white">Estudo dos Graficos</h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Aprenda a interpretar e criar gráficos.</p>
+                </div>
+                <div class="flex flex-col p-5 bg-blue-200 dark:bg-slate-700 border rounded-lg hover:bg-blue-300 dark:hover:bg-slate-600"><img id="light"
+                        class="mx-auto hidden dark:block w-20" src="./img/tasks-light.svg" alt="Image 3"><img id="dark"
+                        class="mx-auto block dark:hidden w-20" src="./img/tasks-1.svg" alt="Image 1 Dark">
+                    <h2 class="text-lg font-regular text-gray-800 dark:text-white">Atividade de Casa</h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Pratique o que aprendeu em casa.</p>
+                </div>
+                <div class="flex flex-col p-5 bg-blue-200 dark:bg-slate-700 border rounded-lg hover:bg-blue-300 dark:hover:bg-slate-600"><img id="light"
+                        class="mx-auto hidden dark:block w-20" src="./img/desafio-light.svg" alt="Image 3"><img
+                        id="dark" class="mx-auto block dark:hidden w-20" src="./img/desafio-dark.svg"
+                        alt="Image 1 Dark">
+                    <h2 class="text-lg font-regular text-gray-800 dark:text-white">Desafios Matemáticos</h2>
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Resolva problemas desafiadores.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer
+        class="flex w-full justify-center items-center p-4 bg-gray-100 dark:bg-slate-800 text-gray-700 dark:text-gray-300 text-sm">
+        &copy; 2024 Calculando & Game. Todos os direitos reservados.
+    </footer>
+</body>
+
+</html>
