@@ -156,14 +156,14 @@ function calcOp(op) {
     }
 
     if (calcoperador && !calcWaitingForNewValue) {
-        calcCalculate();
+        calccalcular();
     }
     calcStoredValue = parseFloat(calcValue);
     calcoperador = op;
     calcWaitingForNewValue = true;
 }
 
-function calcCalculate() {
+function calccalcular() {
     // Evita cálculo se a entrada estiver incompleta (Ex: 5 + =)
     if (!calcoperador || calcStoredValue === null || calcWaitingForNewValue) return;
 
@@ -171,7 +171,7 @@ function calcCalculate() {
     let result = 0;
 
     if (calcoperador === '/' && current === 0) {
-        showErrorAlert("Não é possível dividir por zero.");
+        MostrarErroAlert("Não é possível dividir por zero.");
         calcClear();
         return;
     }
@@ -185,7 +185,7 @@ function calcCalculate() {
 
     // Tratar números fora do limite numérico do JavaScript (Infinity ou NaN)
     if (!isFinite(result) || isNaN(result)) {
-        showErrorAlert("Resultado fora dos limites matemáticos.");
+        MostrarErroAlert("Resultado fora dos limites matemáticos.");
         calcClear();
         return;
     }
@@ -216,7 +216,7 @@ function calcClear() {
 }
 
 // --- 6. Alerta de Erro ---
-function showErrorAlert(msg) {
+function MostrarErroAlert(msg) {
     document.getElementById('errorAlertMsg').innerText = msg;
     document.getElementById('errorAlert').classList.remove('hidden');
 }
@@ -283,7 +283,7 @@ function doConversion() {
     else if (fromBase === 16) isValid = /^[0-9A-F]+$/.test(val);
 
     if (!isValid) {
-        showErrorAlert("O número digitado não corresponde à base de origem (De) selecionada.");
+        MostrarErroAlert("O número digitado não corresponde à base de origem (De) selecionada.");
         return;
     }
 
@@ -344,7 +344,7 @@ function mCalcOp(op) {
     }
 
     if (mCalcoperador && !mCalcWaitingForNewValue) {
-        mCalcCalculate(true); // Calcula etapa intermediária (ex: 5 + 5 +)
+        mCalccalcular(true); // Calcula etapa intermediária (ex: 5 + 5 +)
     }
 
     mCalcStoredValue = parseFloat(mCalcValue);
@@ -354,7 +354,7 @@ function mCalcOp(op) {
     updateMCalcDisplay();
 }
 
-function mCalcCalculate(isIntermediate = false) {
+function mCalccalcular(isIntermediate = false) {
     if (!mCalcoperador || mCalcStoredValue === null || mCalcWaitingForNewValue) return;
 
     let current = parseFloat(mCalcValue);
@@ -362,7 +362,7 @@ function mCalcCalculate(isIntermediate = false) {
     let symbol = mCalcoperador === '*' ? '×' : (mCalcoperador === '/' ? '÷' : mCalcoperador);
 
     if (mCalcoperador === '/' && current === 0) {
-        showErrorAlert("Não é possível dividir por zero.");
+        MostrarErroAlert("Não é possível dividir por zero.");
         mCalcClear();
         return;
     }
@@ -375,7 +375,7 @@ function mCalcCalculate(isIntermediate = false) {
     }
 
     if (!isFinite(result) || isNaN(result)) {
-        showErrorAlert("Resultado fora dos limites matemáticos.");
+        MostrarErroAlert("Resultado fora dos limites matemáticos.");
         mCalcClear();
         return;
     }
@@ -479,7 +479,7 @@ function checkGameAnswer() {
         document.getElementById('gameScoreDisplay').innerText = gameScore;
         initGame();
     } else {
-        showErrorAlert(`Resposta incorreta! A resposta era ${gameAnswerValue}. A pontuação foi zerada.`);
+        MostrarErroAlert(`Resposta incorreta! A resposta era ${gameAnswerValue}. A pontuação foi zerada.`);
         gameScore = 0;
         gamePhase = 1;
         document.getElementById('gameScoreDisplay').innerText = gameScore;
